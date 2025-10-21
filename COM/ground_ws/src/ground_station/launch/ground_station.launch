@@ -1,0 +1,15 @@
+<launch>
+    <!-- 统一串口管理节点 -->
+    <node pkg="ground_station" type="serial_manager.py" name="serial_manager" output="screen">
+        <param name="port" value="/dev/ttyUSB0" />
+        <param name="baudrate" value="115200" />
+    </node>
+
+    <!-- 所有节点仅通过 /serial/send 和 /serial/recv 与串口通信 -->
+    <node pkg="ground_station" type="start_listener1.py" name="start_listener" output="screen" />
+    <node pkg="ground_station" type="nofly_receiver1.py" name="nofly_receiver" output="screen" />
+    <node pkg="ground_station" type="detect_listener2.py" name="detect_listener" output="screen" />
+    <node pkg="ground_station" type="uav_pose_subscriber3.py" name="uav_path_drawer" output="screen" />
+</launch>
+
+
